@@ -18,7 +18,7 @@ pipeline {
         stage('Create File') {
             steps {
                 sh '''
-                    echo "Hello Jenkins" > file1.txt
+                    echo "Hello Jenkins" > file1
                     cat file1.txt
                 '''
             }

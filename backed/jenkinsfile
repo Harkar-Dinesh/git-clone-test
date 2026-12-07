@@ -19,7 +19,7 @@ pipeline {
             steps {
                 sh '''
                     echo "Hello Jenkins" > file1
-                    cat file1.txt
+                    cat file1
                 '''
             }
         }

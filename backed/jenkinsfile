@@ -1,37 +1,27 @@
-
 pipeline {
     agent any
 
+    
     stages {
-
         stage('Clean Workspace') {
             steps {
                 cleanWs()
             }
         }
 
-        stage('Clone Repository') {
+        stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Harkar-Dinesh/testing.git'
+                checkout scm
             }
         }
 
-        stage('Create File with Build Number') {
+        stage('Create File') {
             steps {
                 sh '''
-                    echo "Build Number: ${BUILD_NUMBER}" > build-info.txt
-
-                    echo "Created file content:"
-                    cat build-info.txt
+                    echo "Hello Jenkins" > file1.txt
+                    cat file1.txt
                 '''
             }
-        }
-    }
-
-    post {
-        success {
-            echo "Build ${BUILD_NUMBER} completed successfully."
         }
     }
 }

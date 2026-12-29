@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+
+    
+    stages {
+        stage('Clean Workspace') {
+            steps {
+                cleanWs()
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Create File') {
+            steps {
+                sh '''
+                    echo "Hello Jenkins" > file1
+                    cat file1
+                '''
+            }
+        }
+    }
+}
